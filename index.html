@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autocomplete Engine — Trie vs. Brute-Force</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1>Autocomplete Engine</h1>
+      <p class="subtitle" id="dataset-subtitle">
+        Top-K Cached Trie vs. Brute-Force Scan
+      </p>
+    </header>
+
+    <section class="search-section" aria-label="Autocomplete search">
+      <search>
+        <label class="search-label" for="search-input">Type words (autocompletes the current word)</label>
+        <div class="input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input type="search" id="search-input" name="q" placeholder="Try typing: hello wo..." autocomplete="off"
+            autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+        </div>
+      </search>
+
+      <ul id="suggestions" class="suggestions" aria-live="polite" hidden></ul>
+    </section>
+
+    <section aria-labelledby="benchmark-heading">
+      <h2 id="benchmark-heading" class="benchmark-heading">Live Benchmark Panel</h2>
+      <div class="cards">
+        <article class="card card--brute">
+          <h3 class="card-title">Brute-Force Scan</h3>
+          <p class="card-metric" id="brute-ops">—</p>
+          <p class="card-sub" id="brute-time">0.0000 ms</p>
+        </article>
+
+        <article class="card card--trie">
+          <h3 class="card-title">Top-K Cached Trie</h3>
+          <p class="card-metric" id="trie-ops">—</p>
+          <p class="card-sub" id="trie-time">0.0000 ms</p>
+        </article>
+
+        <article class="card card--saved">
+          <h3 class="card-title">Work Saved</h3>
+          <p class="card-metric" id="work-saved">—</p>
+          <p class="card-sub" id="speedup-ops">Type to benchmark</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>
